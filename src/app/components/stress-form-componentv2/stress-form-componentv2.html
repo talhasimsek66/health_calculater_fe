@@ -1,0 +1,55 @@
+<form [formGroup]="form" (ngSubmit)="predict()" class="container py-4">
+    <h2 class="mb-4">StressMeter – Stres Seviyeni Öğren</h2>
+
+    <div class="row g-4">
+        @for (field of fields; track field.key) {
+        <div class="col-12 col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <label class="form-label fw-semibold">
+                        {{ field.label }} (1–10)
+                    </label>
+
+                    <!-- Slider -->
+                    <input type="range" class="form-range" min="1" max="10" step="1" [formControlName]="field.key" />
+
+                    <div class="input-group">
+                        <span class="input-group-text">Değer</span>
+                        <input type="number" class="form-control" min="1" max="10" [value]="form.get(field.key)?.value"
+                            (input)="form.get(field.key)?.setValue(
+      Math.min(10, Math.max(1, $any($event.target).valueAsNumber || 1))
+    )" />
+                    </div>
+
+                    <div class="invalid-feedback d-block">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    <div class="text-center gap-2 mt-4">
+        <button class="btn btn-primary btn-lg px-4" type="submit">
+            Hesapla
+        </button>
+    </div>
+@if (result) {
+  <div class="result-burst card shadow mt-4 p-4 text-center">
+    <!-- Confetti katmanı -->
+    <div class="burst-layer" aria-hidden="true">
+      <span class="conf p1"></span><span class="conf p2"></span><span class="conf p3"></span><span class="conf p4"></span>
+      <span class="conf p5"></span><span class="conf p6"></span><span class="conf p7"></span><span class="conf p8"></span>
+      <span class="conf p9"></span><span class="conf p10"></span><span class="conf p11"></span><span class="conf p12"></span>
+    </div>
+
+    <div class="mb-1 fw-semibold text-purple-600">Tahmin Sonucu</div>
+
+    <div class="display-5 fw-bold text-purple-700">
+      % {{ (result?.prediction != undefined ? (result.prediction * 4.1562759767) : result) | number:'1.0-2' }}
+    </div>
+
+  
+  </div>
+}    
+</form>

@@ -1,0 +1,115 @@
+/* Genel renk (Chrome, Edge, Safari 15+, Firefox 92+) */
+input[type="range"] {
+  accent-color: #20c997; /* Bootstrap primary */
+}
+
+/* Chrome, Edge, Safari */
+input[type="range"]::-webkit-slider-thumb {
+  background: #20c997;
+  border: none;
+}
+/* input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #20c997 0%, #0d6efd var(--val, 50%), #dee2e6 var(--val, 50%), #dee2e6 100%);
+  height: 6px;
+  border-radius: 3px;
+} */
+
+/* Firefox */
+input[type="range"]::-moz-range-thumb {
+  background: #20c997;
+  border: none;
+}
+input[type="range"]::-moz-range-track {
+  background: #20c997;
+  height: 6px;
+  border-radius: 3px;
+}
+input[type="range"]::-moz-range-progress {
+  background: #20c997;
+  height: 6px;
+  border-radius: 3px;
+}
+
+:root {
+  --burst: #20c997;         /* ana renk (teal) */
+  --burst-2: #6be3c4;       /* açık ton */
+  --burst-3: #178f6f;       /* koyu ton */
+  --burst-bg: #e6f8f4;      /* arka plan esintisi */
+}
+
+.result-burst {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--burst);
+  border-radius: 1rem;
+  background: radial-gradient(1200px 300px at 50% -20%, var(--burst-bg), #fff 60%);
+  box-shadow: 0 0 0 0 rgba(32, 201, 151, .35);
+  animation: rb-pop 220ms ease-out, rb-glow 1.2s ease-out 120ms;
+}
+
+@keyframes rb-pop {
+  from { transform: scale(.98); opacity: .85; }
+  to   { transform: scale(1); opacity: 1; }
+}
+@keyframes rb-glow {
+  0%   { box-shadow: 0 0 0 0 rgba(32,201,151,.35); }
+  60%  { box-shadow: 0 0 40px 6px rgba(32,201,151,.25); }
+  100% { box-shadow: 0 0 12px 2px rgba(32,201,151,.15); }
+}
+
+/* sınıf adlarını değiştirmeden teal renklere mapledim */
+.text-purple-600 { color: #23d1a4; } /* biraz daha açık teal */
+.text-purple-700 { color: #178f6f; } /* koyu teal */
+
+/* ---- Confetti/burst parçacıkları ---- */
+.burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.conf {
+  --size: 10px;
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--size); height: var(--size);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.4) rotate(0deg);
+  animation: conf-pop 820ms ease-out forwards;
+  /* ana renk */
+  background: var(--burst);
+}
+
+/* varyasyonlar – hep teal ailesi */
+.conf:nth-child(3n)  { background: var(--burst-2); }
+.conf:nth-child(5n)  { background: var(--burst-3); }
+.conf:nth-child(7n)  { background: #8ff0da; }     /* ekstra açık teal */
+.conf:nth-child(11n) { background: #baf7e9; }     /* pastel teal */
+
+/* istersen sıcak accent kalsın dersen bir satır ekleyebilirsin:
+.conf:nth-child(11n) { background: #ffc107; } 
+*/
+
+@keyframes conf-pop {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(.4) rotate(0deg); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: var(--end) scale(1) rotate(360deg); }
+}
+
+/* 12 yön – farklı gecikme ve uçuş mesafeleri (aynı kaldı) */
+.p1  { --end: translate(-50%, -240%);         animation-delay: 0ms; }
+.p2  { --end: translate(20%, -210%);          animation-delay: 25ms; }
+.p3  { --end: translate(120%, -120%);         animation-delay: 50ms; }
+.p4  { --end: translate(180%, -10%);          animation-delay: 75ms; }
+.p5  { --end: translate(140%, 110%);          animation-delay: 100ms; }
+.p6  { --end: translate(10%, 180%);           animation-delay: 125ms; }
+.p7  { --end: translate(-50%, 220%);          animation-delay: 150ms; }
+.p8  { --end: translate(-160%, 130%);         animation-delay: 175ms; }
+.p9  { --end: translate(-220%, 10%);          animation-delay: 200ms; }
+.p10 { --end: translate(-160%, -110%);        animation-delay: 225ms; }
+.p11 { --end: translate(-80%, -200%);         animation-delay: 250ms; }
+.p12 { --end: translate(80%, -200%);          animation-delay: 275ms; }
+
+
+

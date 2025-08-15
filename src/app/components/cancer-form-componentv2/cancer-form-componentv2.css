@@ -1,0 +1,108 @@
+/* Genel renk (Chrome, Edge, Safari 15+, Firefox 92+) */
+input[type="range"] {
+  accent-color: #6f42c1; /* Bootstrap primary */
+}
+
+/* Chrome, Edge, Safari */
+input[type="range"]::-webkit-slider-thumb {
+  background: #6f42c1;
+  border: none;
+}
+/* input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #20c997 0%, #0d6efd var(--val, 50%), #dee2e6 var(--val, 50%), #dee2e6 100%);
+  height: 6px;
+  border-radius: 3px;
+} */
+
+/* Firefox */
+input[type="range"]::-moz-range-thumb {
+  background: #6f42c1;
+  border: none;
+}
+input[type="range"]::-moz-range-track {
+  background: #6f42c1;
+  height: 6px;
+  border-radius: 3px;
+}
+input[type="range"]::-moz-range-progress {
+  background: #6f42c1;
+  height: 6px;
+  border-radius: 3px;
+}
+/* ---- Patlamalı sonuç kartı ---- */
+:root {
+  --burst: #6f42c1;         /* ana renk */
+  --burst-2: #b38ef1;       /* açık ton */
+  --burst-3: #4b2a8a;       /* koyu ton */
+  --burst-bg: #f6f1ff;      /* arka plan esintisi */
+}
+
+.result-burst {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--burst);
+  border-radius: 1rem;
+  background: radial-gradient(1200px 300px at 50% -20%, var(--burst-bg), #fff 60%);
+  box-shadow: 0 0 0 0 rgba(111, 66, 193, .35);
+  animation: rb-pop 220ms ease-out, rb-glow 1.2s ease-out 120ms;
+}
+
+@keyframes rb-pop {
+  from { transform: scale(.98); opacity: .85; }
+  to   { transform: scale(1); opacity: 1; }
+}
+@keyframes rb-glow {
+  0%   { box-shadow: 0 0 0 0 rgba(111,66,193,.35); }
+  60%  { box-shadow: 0 0 40px 6px rgba(111,66,193,.25); }
+  100% { box-shadow: 0 0 12px 2px rgba(111,66,193,.15); }
+}
+
+.text-purple-600 { color: #7a4cd6; }
+.text-purple-700 { color: #5f35b3; }
+
+/* ---- Confetti/burst parçacıkları ---- */
+.burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.conf {
+  --size: 10px;
+  position: absolute;
+  top: 50%; left: 50%;
+  width: var(--size); height: var(--size);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.4) rotate(0deg);
+  animation: conf-pop 820ms ease-out forwards;
+  /* renk varyasyonları */
+  background: var(--burst);
+}
+.conf:nth-child(3n)  { background: var(--burst-2); }
+.conf:nth-child(5n)  { background: var(--burst-3); }
+.conf:nth-child(7n)  { background: #20c997; } /* biraz kontrast (teal) */
+.conf:nth-child(11n) { background: #ffc107; } /* sıcak ton */
+
+@keyframes conf-pop {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(.4) rotate(0deg); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: var(--end) scale(1) rotate(360deg); }
+}
+
+/* 12 yön – farklı gecikme ve uçuş mesafeleri */
+.p1  { --end: translate(-50%, -240%);         animation-delay: 0ms; }
+.p2  { --end: translate(20%, -210%);          animation-delay: 25ms; }
+.p3  { --end: translate(120%, -120%);         animation-delay: 50ms; }
+.p4  { --end: translate(180%, -10%);          animation-delay: 75ms; }
+.p5  { --end: translate(140%, 110%);          animation-delay: 100ms; }
+.p6  { --end: translate(10%, 180%);           animation-delay: 125ms; }
+.p7  { --end: translate(-50%, 220%);          animation-delay: 150ms; }
+.p8  { --end: translate(-160%, 130%);         animation-delay: 175ms; }
+.p9  { --end: translate(-220%, 10%);          animation-delay: 200ms; }
+.p10 { --end: translate(-160%, -110%);        animation-delay: 225ms; }
+.p11 { --end: translate(-80%, -200%);         animation-delay: 250ms; }
+.p12 { --end: translate(80%, -200%);          animation-delay: 275ms; }
+
+
+

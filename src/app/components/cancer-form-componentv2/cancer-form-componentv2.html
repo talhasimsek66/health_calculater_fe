@@ -1,0 +1,243 @@
+<form [formGroup]="form_canser" (ngSubmit)="predict()" class="container py-4">
+  <h2 class="mb-4">CancerCalculator – Kanser Riskini Öğren</h2>
+
+  <div class="row g-4">
+    <!-- Yaş (1–10) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Yaş (1–100)</label>
+
+          <input type="range" class="form-range" min="1" max="100" step="1" formControlName="yas" />
+
+          <div class="input-group">
+            <span class="input-group-text">Değer</span>
+            <input type="number" class="form-control" min="1" max="10"
+                   [value]="form_canser.get('yas')?.value"
+                   (input)="form_canser.get('yas')?.setValue(
+                     (($any($event.target).valueAsNumber ?? 1) < 1) ? 1 :
+                     ((($any($event.target).valueAsNumber ?? 1) > 100) ? 100 :
+                      ($any($event.target).valueAsNumber ?? 1))
+                   )" />
+          </div>
+
+          @if (form_canser.get('yas')?.invalid && (form_canser.get('yas')?.touched)) {
+            <div class="invalid-feedback d-block">
+              @if (form_canser.get('yas')?.errors?.['required']) { <small>Bu alan zorunlu.</small> }
+              @if (form_canser.get('yas')?.errors?.['min'] || form_canser.get('yas')?.errors?.['max']) {
+                <small>Değer 1 ile 100 arasında olmalı.</small>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinsiyet (0/1) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Cinsiyet</label>
+          <select class="form-select" formControlName="cinsiyet" required>
+            <option [ngValue]="1">Erkek</option>
+            <option [ngValue]="0">Kadın</option>
+          </select>
+
+          @if (form_canser.get('cinsiyet')?.invalid && (form_canser.get('cinsiyet')?.touched)) {
+            <div class="invalid-feedback d-block">
+              <small>Bu alan zorunludur.</small>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- BMI (1–10) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <label class="form-label fw-semibold">BMI (15–40)</label>
+
+          <input type="range" class="form-range" min="15" max="40" step="1" formControlName="bmi" />
+
+          <div class="input-group">
+            <span class="input-group-text">Değer</span>
+            <input type="number" class="form-control" min="1" max="10"
+                   [value]="form_canser.get('bmi')?.value"
+                   (input)="form_canser.get('bmi')?.setValue(
+                     (($any($event.target).valueAsNumber ?? 1) < 1) ? 1 :
+                     ((($any($event.target).valueAsNumber ?? 15) > 40) ? 40 :
+                      ($any($event.target).valueAsNumber ?? 15))
+                   )" />
+          </div>
+
+          @if (form_canser.get('bmi')?.invalid && (form_canser.get('bmi')?.touched)) {
+            <div class="invalid-feedback d-block">
+              @if (form_canser.get('bmi')?.errors?.['required']) { <small>Bu alan zorunlu.</small> }
+              @if (form_canser.get('bmi')?.errors?.['min'] || form_canser.get('bmi')?.errors?.['max']) {
+                <small>Değer 15 ile 40 arasında olmalı.</small>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Sigara (0/1) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Sigara Kullanımı</label>
+          <select class="form-select" formControlName="sigara" required>
+            <option [ngValue]="1">Evet</option>
+            <option [ngValue]="0">Hayır</option>
+          </select>
+
+          @if (form_canser.get('sigara')?.invalid && (form_canser.get('sigara')?.touched)) {
+            <div class="invalid-feedback d-block">
+              <small>Bu alan zorunludur.</small>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <!-- Fiziksel Aktivite (1–10) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Fiziksel Aktivite (1–10)</label>
+
+          <input type="range" class="form-range" min="1" max="10" step="1" formControlName="fiziksel_aktivite" />
+
+          <div class="input-group">
+            <span class="input-group-text">Değer</span>
+            <input type="number" class="form-control" min="1" max="10"
+                   [value]="form_canser.get('fiziksel_aktivite')?.value"
+                   (input)="form_canser.get('fiziksel_aktivite')?.setValue(
+                     (($any($event.target).valueAsNumber ?? 1) < 1) ? 1 :
+                     ((($any($event.target).valueAsNumber ?? 1) > 10) ? 10 :
+                      ($any($event.target).valueAsNumber ?? 1))
+                   )" />
+          </div>
+
+          @if (form_canser.get('fiziksel_aktivite')?.invalid && (form_canser.get('fiziksel_aktivite')?.touched)) {
+            <div class="invalid-feedback d-block">
+              @if (form_canser.get('fiziksel_aktivite')?.errors?.['required']) { <small>Bu alan zorunlu.</small> }
+              @if (form_canser.get('fiziksel_aktivite')?.errors?.['min'] || form_canser.get('fiziksel_aktivite')?.errors?.['max']) {
+                <small>Değer 1 ile 10 arasında olmalı.</small>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <!-- Genetik Risk (0/1) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Genetik hastalık var mı?</label>
+          <select class="form-select" formControlName="genetik_risk" required>
+            <option [ngValue]="1">Evet</option>
+            <option [ngValue]="0">Hayır</option>
+          </select>
+
+          @if (form_canser.get('genetik_risk')?.invalid && (form_canser.get('genetik_risk')?.touched)) {
+            <div class="invalid-feedback d-block">
+              <small>Bu alan zorunludur.</small>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Alkol (1–10) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Alkol (1–10)</label>
+
+          <input type="range" class="form-range" min="1" max="10" step="1" formControlName="alkol" />
+
+          <div class="input-group">
+            <span class="input-group-text">Değer</span>
+            <input type="number" class="form-control" min="1" max="10"
+                   [value]="form_canser.get('alkol')?.value"
+                   (input)="form_canser.get('alkol')?.setValue(
+                     (($any($event.target).valueAsNumber ?? 1) < 1) ? 1 :
+                     ((($any($event.target).valueAsNumber ?? 1) > 10) ? 10 :
+                      ($any($event.target).valueAsNumber ?? 1))
+                   )" />
+          </div>
+
+          @if (form_canser.get('alkol')?.invalid && (form_canser.get('alkol')?.touched)) {
+            <div class="invalid-feedback d-block">
+              @if (form_canser.get('alkol')?.errors?.['required']) { <small>Bu alan zorunlu.</small> }
+              @if (form_canser.get('alkol')?.errors?.['min'] || form_canser.get('alkol')?.errors?.['max']) {
+                <small>Değer 1 ile 10 arasında olmalı.</small>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- kanser_gecmisi (0/1) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Daha önce kanser geçirdin mi?</label>
+          <select class="form-select" formControlName="kanser_gecmisi" required>
+            <option [ngValue]="1">Evet</option>
+            <option [ngValue]="0">Hayır</option>
+          </select>
+
+          @if (form_canser.get('kanser_gecmisi')?.invalid && (form_canser.get('kanser_gecmisi')?.touched)) {
+            <div class="invalid-feedback d-block">
+              <small>Bu alan zorunludur.</small>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="text-center mt-4">
+    <button class="btn btn-primary btn-lg px-4" style="background-color: #6f42c1; border-color: #6f42c1;" type="submit">
+      Hesapla
+    </button>
+  </div>
+  <!-- Sonuç Gösterimi -->
+<!-- SONUÇ: patlamalı (confetti) animasyonlu kart -->
+@if (result) {
+  <div class="result-burst card shadow mt-4 p-4 text-center">
+    <!-- Confetti katmanı -->
+    <div class="burst-layer" aria-hidden="true">
+      <span class="conf p1"></span><span class="conf p2"></span><span class="conf p3"></span><span class="conf p4"></span>
+      <span class="conf p5"></span><span class="conf p6"></span><span class="conf p7"></span><span class="conf p8"></span>
+      <span class="conf p9"></span><span class="conf p10"></span><span class="conf p11"></span><span class="conf p12"></span>
+    </div>
+
+    <div class="mb-1 fw-semibold text-purple-600">Tahmin Sonucu</div>
+
+    <div class="display-5 fw-bold text-purple-700">
+      % {{
+        Math.max(
+          13.64,
+          Math.min(
+            (result?.prediction !== undefined ? (result.prediction * 43.8596491) : result),
+            93.87
+          )
+        ) | number:'1.0-2'
+      }}
+    </div>
+
+  </div>
+}
+
+
+
+
+</form>

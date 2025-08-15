@@ -1,0 +1,78 @@
+/* .home-wrapper {
+  height: 100vh;
+  background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+}
+
+.content-box {
+  max-width: 500px;
+}
+
+.btn-primary {
+  font-size: 1.2rem;
+  border-radius: 30px;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #0d6efd;
+  transform: scale(1.05);
+} */
+  .home-wrapper {
+    min-height: 100vh;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+    flex-wrap: wrap; /* küçük ekranlarda alta geçsin */
+  }
+
+  .home-wrapper .content-box {
+    width: min(420px, 100%);
+    border: 0;
+    transition: transform .2s ease, box-shadow .2s ease;
+    backdrop-filter: saturate(140%) blur(2px);
+  }
+  .home-wrapper .content-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,.12);
+  }
+
+  /* Kart 1 – Primary tonları */
+  .home-wrapper .content-box:nth-child(1) {
+    background: linear-gradient(180deg, rgba(13,110,253,.08), rgba(13,110,253,.02));
+    border: 1px solid rgba(13,110,253,.15);
+  }
+  .home-wrapper .content-box:nth-child(1) h1 { color: #0d6efd !important; }
+  .home-wrapper .content-box:nth-child(1) .btn {
+    background-color: #0d6efd; border-color: #0d6efd;
+  }
+  .home-wrapper .content-box:nth-child(1) .btn:hover {
+    filter: brightness(.95);
+  }
+
+  /* Kart 2 – Teal/Emerald (Bootstrap: teal-ish) */
+  .home-wrapper .content-box:nth-child(2) {
+    background: linear-gradient(180deg, rgba(32,201,151,.10), rgba(32,201,151,.03));
+    border: 1px solid rgba(32,201,151,.18);
+  }
+  .home-wrapper .content-box:nth-child(2) h1 { color: #20c997 !important; }
+  .home-wrapper .content-box:nth-child(2) .btn {
+    background-color: #20c997; border-color: #20c997;
+  }
+  .home-wrapper .content-box:nth-child(2) .btn:hover {
+    filter: brightness(.95);
+  }
+
+  /* Kart 3 – Mor (Bootstrap purple) */
+  .home-wrapper .content-box:nth-child(3) {
+    background: linear-gradient(180deg, rgba(111,66,193,.10), rgba(111,66,193,.03));
+    border: 1px solid rgba(111,66,193,.18);
+  }
+  .home-wrapper .content-box:nth-child(3) h1 { color: #6f42c1 !important; }
+  .home-wrapper .content-box:nth-child(3) .btn {
+    background-color: #6f42c1; border-color: #6f42c1;
+  }
+  .home-wrapper .content-box:nth-child(3) .btn:hover {
+    filter: brightness(.95);
+  }
+
+  /* Metin okunaklılığı */
+  .home-wrapper .content-box p { color: #6c757d !important; }

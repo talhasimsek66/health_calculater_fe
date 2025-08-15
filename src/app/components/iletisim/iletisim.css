@@ -1,0 +1,96 @@
+.avatar i { line-height: 1; }
+.border { border-color: #eaecef !important; }
+
+/* Bu sayfada yatay taşmayı kapat */
+.no-shift { overflow-x: hidden; }
+
+/* Kart kenarlıkları biraz daha yumuşak görünsün */
+.card { border-radius: 0.8rem; }
+
+/* Scrollbar her zaman boşluk ayırsın: layout sağa-sola kaymasın */
+:root { scrollbar-gutter: stable both-edges; }
+
+/* Arkaplan ve cam efekti */
+.contact-section {
+  position: relative;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(99,102,241,.08), transparent 60%),
+    radial-gradient(1200px 500px at 110% 0%, rgba(59,130,246,.08), transparent 60%),
+    linear-gradient(180deg, #f8fafc, #ffffff);
+}
+.card-glass {
+  backdrop-filter: saturate(140%) blur(10px);
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(15, 23, 42, .06);
+}
+
+/* Bilgi kutuları (hover gölge + çizgi) */
+.info-tile {
+  border: 1px dashed rgba(15,23,42,.15);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  background: #fff;
+}
+.info-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(15,23,42,.08);
+  border-color: rgba(99,102,241,.35);
+}
+
+/* İkon vurgusu */
+.tile-icon {
+  color: #6366f1;
+  transition: transform .3s ease;
+}
+.info-tile:hover .tile-icon { transform: scale(1.08) rotate(-3deg); }
+
+/* Avatar etrafında gradient halka */
+.gradient-ring {
+  display: inline-grid;
+  place-items: center;
+  width: 84px; height: 84px;
+  border-radius: 999px;
+  position: relative;
+}
+.gradient-ring::before {
+  content: "";
+  position: absolute; inset: -3px;
+  border-radius: inherit;
+  background: conic-gradient(from 180deg, #6366f1, #60a5fa, #22c55e, #f59e0b, #6366f1);
+  filter: blur(.5px);
+  animation: spin 6s linear infinite;
+  z-index: 0;
+}
+.gradient-ring > * { position: relative; z-index: 1; background: #fff; border-radius: 999px; padding: 16px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Buton parıltısı ve tilt efekti */
+.btn-glow { transition: box-shadow .25s ease, transform .25s ease; }
+.btn-glow:hover { box-shadow: 0 8px 24px rgba(99,102,241,.25); transform: translateY(-1px); }
+.tilt { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+.tilt:hover { transform: translateY(-2px) rotate(-.5deg); box-shadow: 0 12px 30px rgba(15,23,42,.08); }
+
+/* Giriş animasyonu (scroll'da görünce) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+.delay-1 { transition-delay: .08s; }
+.delay-2 { transition-delay: .16s; }
+
+/* Kopyalandı tostu */
+.copy-toast {
+  position: fixed;
+  left: 50%; bottom: 28px; transform: translateX(-50%) translateY(16px);
+  background: #0ea5e9; color: #fff; padding: 10px 14px; border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(2,132,199,.3);
+  font-weight: 600; opacity: 0; pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+  z-index: 1080;
+}
+.copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }

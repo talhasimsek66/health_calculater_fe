@@ -1,0 +1,159 @@
+<form [formGroup]="form" (ngSubmit)="predict()" class="container py-4">
+  <h2 class="mb-4">FeeCalculator – Yıllık Hastane Masrafını Öğren</h2>
+
+  <div class="row g-4">
+    <!-- Yas -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Yaş (1–100)</label>
+
+          <input type="range" class="form-range" min="1" max="100" step="1" formControlName="yas" />
+
+          <div class="input-group">
+            <span class="input-group-text">Değer</span>
+            <input
+              type="number" class="form-control" min="1" max="100"
+              [value]="form.get('yas')?.value"
+              (input)="form.get('yas')?.setValue(
+                Math.min(100, Math.max(1, $any($event.target).valueAsNumber ?? 1))
+              )"
+            />
+          </div>
+
+          @if (form.get('yas')?.invalid && (form.get('yas')?.touched || form.touched)) {
+            <div class="invalid-feedback d-block">
+              @if (form.get('yas')?.errors?.['required']) { <small>Bu alan zorunlu.</small> }
+              @if (form.get('yas')?.errors?.['min'] || form.get('yas')?.errors?.['max']) { <small>Değer 1 ile 100 arasında olmalı.</small> }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- BMI -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <label class="form-label fw-semibold">BMI (25–40)</label>
+
+          <input type="range" class="form-range" min="25" max="40" step="1" formControlName="bmi" />
+
+          <div class="input-group">
+            <span class="input-group-text">Değer</span>
+            <input
+              type="number" class="form-control" min="25" max="40"
+              [value]="form.get('bmi')?.value"
+              (input)="form.get('bmi')?.setValue(
+                Math.min(40, Math.max(25, $any($event.target).valueAsNumber ?? 25))
+              )"
+            />
+          </div>
+
+          @if (form.get('bmi')?.invalid && (form.get('bmi')?.touched)) {
+            <div class="invalid-feedback d-block">
+              @if (form.get('bmi')?.errors?.['required']) { <small>Bu alan zorunlu.</small> }
+              @if (form.get('bmi')?.errors?.['min'] || form.get('bmi')?.errors?.['max']) { <small>Değer 25 ile 40   arasında olmalı.</small> }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Çocuk Sayısı -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Çocuk Sayısı (1–10)</label>
+
+          <input type="range" class="form-range" min="1" max="10" step="1" formControlName="cocuk_sayisi" />
+
+          <div class="input-group">
+            <span class="input-group-text">Değer</span>
+            <input
+              type="number" class="form-control" min="1" max="10"
+              [value]="form.get('cocuk_sayisi')?.value"
+              (input)="form.get('cocuk_sayisi')?.setValue(
+                Math.min(10, Math.max(1, $any($event.target).valueAsNumber ?? 1))
+              )"
+            />
+          </div>
+
+          @if (form.get('cocuk_sayisi')?.invalid && (form.get('cocuk_sayisi')?.touched)) {
+            <div class="invalid-feedback d-block">
+              @if (form.get('cocuk_sayisi')?.errors?.['required']) { <small>Bu alan zorunlu.</small> }
+              @if (form.get('cocuk_sayisi')?.errors?.['min'] || form.get('cocuk_sayisi')?.errors?.['max']) { <small>Değer 1 ile 10 arasında olmalı.</small> }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinsiyet (0 veya 1 seçimi) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Cinsiyet</label>
+          <select class="form-select" formControlName="cinsiyet_male">
+            <option [ngValue]="1">Erkek</option>
+            <option [ngValue]="0">Kadın</option>
+          </select>
+
+          @if (form.get('cinsiyet_male')?.invalid && (form.get('cinsiyet_male')?.touched)) {
+            <div class="invalid-feedback d-block">
+              <small>Bu alan zorunludur.</small>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Sigara (0 veya 1 seçimi) -->
+    <div class="col-12 col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <label class="form-label fw-semibold">Sigara Kullanıyor mu?</label>
+          <select class="form-select" formControlName="sigara_yes" required>
+            <option [ngValue]="1">Evet</option>
+            <option [ngValue]="0">Hayır</option>
+          </select>
+
+          @if (form.get('sigara_yes')?.invalid && (form.get('sigara_yes')?.touched)) {
+            <div class="invalid-feedback d-block">
+              <small>Bu alan zorunludur ve 0/1 olmalıdır.</small>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Submit -->
+  <div class="text-center mt-4">
+    <button class="btn btn-primary btn-lg px-4" style="background-color: #20C997; border-color: #20C997;" type="submit">
+      Hesapla
+    </button>
+  </div>
+@if (result) {
+  <div class="result-burst card shadow mt-4 p-4 text-center">
+    <!-- Confetti katmanı -->
+    <div class="burst-layer" aria-hidden="true">
+      <span class="conf p1"></span><span class="conf p2"></span><span class="conf p3"></span><span class="conf p4"></span>
+      <span class="conf p5"></span><span class="conf p6"></span><span class="conf p7"></span><span class="conf p8"></span>
+      <span class="conf p9"></span><span class="conf p10"></span><span class="conf p11"></span><span class="conf p12"></span>
+    </div>
+
+    <div class="mb-1 fw-semibold text-purple-600">Tahmin Sonucu</div>
+
+    <div class="display-5 fw-bold text-purple-700">
+      {{ (result?.prediction !== undefined ? 
+            ((result.prediction < 5000 ? 5000 : result.prediction)) 
+            : (result < 5000 ? 5000 : result)) 
+        | number:'1.0-2' }} TL
+    </div>
+
+  </div>
+}
+
+</form>
